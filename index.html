@@ -41,6 +41,7 @@ body::before{
   content:"";position:fixed;inset:-10% -10% auto -10%;height:70vh;pointer-events:none;
   background:radial-gradient(50% 55% at 50% 40%,rgba(216,184,120,.20),rgba(216,184,120,0) 70%);
 }
+#stage.open{padding-top:calc(env(safe-area-inset-top) + 58px)}
 #stage{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 12px)}
 
 /* ---------- envelope ---------- */
@@ -124,6 +125,9 @@ body::before{
   transition:opacity .6s ease .62s,transform .8s cubic-bezier(.2,.8,.2,1) .58s;
 }
 .open .card{opacity:1;transform:none;pointer-events:auto}
+.card::after{content:"";position:sticky;bottom:-1px;display:block;height:26px;margin-top:-26px;
+  background:linear-gradient(rgba(246,237,218,0),rgba(246,237,218,.96));pointer-events:none;opacity:1;transition:opacity .3s ease}
+.card.at-end::after{opacity:0}
 .frame{
   border:1px solid rgba(176,138,62,.45);border-radius:10px;padding:22px 18px 16px;
   position:relative;text-align:center;
@@ -168,6 +172,24 @@ html[lang="en"] .names{font-family:Georgia,'Times New Roman',serif;font-style:it
 .btn.primary svg{width:17px;height:17px;flex:none}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .btn.ghost{background:rgba(176,138,62,.08);border-color:rgba(176,138,62,.45);color:#6d5220;font-weight:400;font-size:13.5px;padding:11px 8px}
+.sec{margin-top:18px;padding-top:16px;border-top:1px solid rgba(176,138,62,.22);text-align:center}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}
+.ph{margin:0}
+.ph .box{
+  aspect-ratio:3/4;border-radius:9px;border:1px solid rgba(176,138,62,.45);
+  background:linear-gradient(180deg,#fffdf8,#f6eeda);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:8px;
+  outline:1px dashed rgba(176,138,62,.26);outline-offset:-7px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 3px rgba(120,95,50,.10);
+  overflow:hidden;
+}
+.ph .box svg{width:24px;height:24px;color:var(--gold);opacity:.75}
+.ph .box span{font-size:11px;color:#a2917a}
+.ph .box img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.ph figcaption{margin-top:6px;font-size:12.5px;color:var(--green);font-weight:700}
+.note{margin:4px 0 10px;font-size:12.5px;color:var(--ink2);font-weight:300;line-height:1.6}
+.btn.wide{width:100%}
+.btn.ghost svg{width:16px;height:16px;flex:none}
 .demo{margin:14px 0 0;font-size:10.5px;color:#a2917a;font-weight:300;letter-spacing:.2px}
 
 /* ---------- chrome ---------- */
@@ -232,6 +254,36 @@ html[lang="en"] .names{font-family:Georgia,'Times New Roman',serif;font-style:it
         <p class="addr" data-i18n="addr">كايرو فستيفال سيتي — القاهرة الجديدة</p>
       </div>
 
+      <section class="sec">
+        <p class="label" data-i18n="coupleLabel">صور العروسين</p>
+        <div class="frames">
+          <!-- ===== صورة العريس =====
+               عشان تحط الصورة الحقيقية: ارفع الصورة في نفس المجلد باسم groom.jpg
+               وبعدين استبدل الصندوق ده بالسطر اللي تحت:
+               <div class="box"><img src="groom.jpg" alt="العريس"></div>  -->
+          <figure class="ph">
+            <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1"/><circle cx="12" cy="7" r="3.4"/></svg><span data-i18n="groomPhoto">صورة العريس</span></div>
+            <figcaption data-i18n="groomName">أحمد</figcaption>
+          </figure>
+          <!-- ===== صورة العروسة =====
+               نفس الطريقة: bride.jpg
+               <div class="box"><img src="bride.jpg" alt="العروسة"></div>  -->
+          <figure class="ph">
+            <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1"/><circle cx="12" cy="7" r="3.4"/></svg><span data-i18n="bridePhoto">صورة العروسة</span></div>
+            <figcaption data-i18n="brideName">سلمى</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="sec">
+        <p class="label" data-i18n="guestsLabel">صور الضيوف</p>
+        <p class="note" data-i18n="guestsNote">صورتك مع العروسين توصلهم على واتساب في ثانية — من غير تطبيق ولا تسجيل.</p>
+        <a class="btn ghost wide" id="sendPhoto" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.2l1-1.6h6.6l1 1.6h1.2A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-8Z"/><circle cx="12" cy="12.3" r="3.3"/></svg>
+          <span data-i18n="sendPhoto">ابعت صورتك</span>
+        </a>
+      </section>
+
       <div class="actions">
         <a class="btn primary" id="rsvp" href="#" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>
@@ -269,6 +321,8 @@ html[lang="en"] .names{font-family:Georgia,'Times New Roman',serif;font-style:it
   var VENUE_QUERY='Cairo Festival City Mall, New Cairo, Egypt';
   var MAP_URL='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(VENUE_QUERY);
   var RSVP_AR='أهلاً، أنا (اكتب اسمك) — بأكد حضوري لحفل زفاف أحمد وسلمى يوم الجمعة ١٩ مارس ٢٠٢٧. عدد الأفراد: (اكتب العدد).';
+  var PHOTO_AR='أهلاً، دي صورة ليا مع أحمد وسلمى في الفرح — هبعتها ليكم هنا.';
+  var PHOTO_EN='Hi, here is a photo of me with Ahmed & Salma at the wedding - sending it here.';
   var RSVP_EN='Hello, this is (your name) — I am confirming my attendance at Ahmed & Salma\u2019s wedding on Friday 19 March 2027. Number of guests: (number).';
 
   var I18N={
@@ -276,12 +330,16 @@ html[lang="en"] .names{font-family:Georgia,'Times New Roman',serif;font-style:it
         whenLabel:'الموعد',whereLabel:'المكان',venue:'قاعة الياسمين',
         addr:'كايرو فستيفال سيتي — القاهرة الجديدة',rsvp:'أكّد حضورك',
         map:'الموقع على الخريطة',ics:'أضف للتقويم',demo:'نموذج تجريبي — الأسماء والبيانات غير حقيقية',
-        hint:'دوس على الظرف',date:'الجمعة <span class="dot">•</span> ١٩ مارس ٢٠٢٧',time:'٧:٣٠ مساءً'},
+        hint:'دوس على الظرف',date:'الجمعة <span class="dot">•</span> ١٩ مارس ٢٠٢٧',time:'٧:٣٠ مساءً',
+        coupleLabel:'صور العروسين',groomPhoto:'صورة العريس',bridePhoto:'صورة العروسة',groomName:'أحمد',brideName:'سلمى',
+        guestsLabel:'صور الضيوف',guestsNote:'صورتك مع العروسين توصلهم على واتساب في ثانية — من غير تطبيق ولا تسجيل.',sendPhoto:'ابعت صورتك'},
     en:{kicker:'WEDDING INVITATION',names:'Ahmed <span class="amp">&amp;</span> Salma',invite:'Together with joy, they invite you to celebrate their wedding',
         whenLabel:'WHEN',whereLabel:'WHERE',venue:'Al Yasmin Hall',
         addr:'Cairo Festival City — New Cairo',rsvp:'Confirm on WhatsApp',
         map:'Open in Maps',ics:'Add to calendar',demo:'Demo invitation — names and details are fictional',
-        hint:'Tap the envelope',date:'Friday <span class="dot">•</span> 19 March 2027',time:'7:30 PM'}
+        hint:'Tap the envelope',date:'Friday <span class="dot">•</span> 19 March 2027',time:'7:30 PM',
+        coupleLabel:'THE COUPLE',groomPhoto:'Photo of the groom',bridePhoto:'Photo of the bride',groomName:'Ahmed',brideName:'Salma',
+        guestsLabel:'GUEST PHOTOS',guestsNote:'Send your photo with the couple straight to their WhatsApp — no app, no sign-up.',sendPhoto:'Send your photo'}
   };
 
   function applyLang(l){
@@ -306,6 +364,10 @@ html[lang="en"] .names{font-family:Georgia,'Times New Roman',serif;font-style:it
        Per-client builds put the couple's WhatsApp number here: https://wa.me/20XXXXXXXXXX?text= */
     document.getElementById('rsvp').href='https://wa.me/?text='+encodeURIComponent(msg);
     document.getElementById('map').href=MAP_URL;
+    /* guest photos: same idea as the RSVP - per-client builds put the couple's
+       WhatsApp number in front of the "?text=" so the photo lands with them:
+       https://wa.me/20XXXXXXXXXX?text=... */
+    document.getElementById('sendPhoto').href='https://wa.me/?text='+encodeURIComponent(lang==='ar'?PHOTO_AR:PHOTO_EN);
     document.getElementById('ics').href=makeICS();
   }
 
@@ -375,6 +437,11 @@ html[lang="en"] .names{font-family:Georgia,'Times New Roman',serif;font-style:it
   var st=document.createElement('style');
   st.textContent='@keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:.85}100%{opacity:0;transform:translateY(-120px) scale(1.1)}}';
   document.head.appendChild(st);
+
+  card.addEventListener('scroll',function(){
+    var atEnd=card.scrollTop+card.clientHeight>=card.scrollHeight-8;
+    card.classList.toggle('at-end',atEnd);
+  },{passive:true});
 
   setLinks();
 })();
