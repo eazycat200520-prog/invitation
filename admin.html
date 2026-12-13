@@ -132,7 +132,9 @@ button:disabled{opacity:.6}
     sb.storage.from(cfg.bucket).list('',{limit:200,sortBy:{column:'created_at',order:'desc'}}).then(function(r){
       if(r.error){ albumMsg.className='msg err'; albumMsg.textContent='مش قادر يجيب الصور دلوقتي.'; return; }
       var files=(r.data||[]).filter(function(f){ return f.name && f.name.indexOf('.')>0; });
-      countEl.textContent=files.length+' صورة';
+      const n=files.length;
+      const ar=(v)=>String(v).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+      countEl.textContent=ar(n)+' '+(n===1?'صورة':n===2?'صورتين':(n>=3&&n<=10)?'صور':'صورة');
       empty.classList.toggle('hidden',files.length>0);
       albumMsg.textContent='';
       grid.innerHTML='';
