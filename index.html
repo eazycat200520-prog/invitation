@@ -75,10 +75,8 @@ body::before{
 }
 .env-front::before{
   content:"";position:absolute;inset:0;
-  background:
-    linear-gradient(to bottom right,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),
-    linear-gradient(to bottom left,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),
-    linear-gradient(180deg,rgba(120,92,40,.10),rgba(255,255,255,0) 35%);
+  clip-path:polygon(0 18%,50% 50%,100% 18%,100% 22.8%,50% 54.8%,0 22.8%);
+  background:linear-gradient(180deg,rgba(104,76,30,.24),rgba(104,76,30,0));
 }
 .env-front::after{
   content:"";position:absolute;left:0;right:0;top:0;height:100%;
