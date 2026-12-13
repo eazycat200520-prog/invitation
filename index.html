@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أحمد &amp; سلمى — دعوة زفاف</title>
+<meta name="theme-color" content="#1f4038">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231f4038%27/%3E%3Cpath d=%27M6 10h20l-10 9z%27 fill=%27%23d8b878%27/%3E%3C/svg%3E">
+<meta name="description" content="دعوة زفاف تفاعلية — نموذج تجريبي">
+<meta property="og:type" content="website">
+<meta property="og:title" content="أحمد &amp; سلمى — دعوة زفاف">
+<meta property="og:description" content="دعوة زفاف تفاعلية — نموذج تجريبي">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf6ec; --paper2:#f3e9d8; --paper3:#e9dcc4;
+  --ink:#2a231b; --ink2:#6b5f4f;
+  --gold:#b08a3e; --gold2:#d8b878;
+  --green:#1f4038;
+  --font-display:'Aref Ruqaa',Georgia,serif;
+  --font-body:'Almarai',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font-body);color:var(--ink);
+  background:radial-gradient(120% 90% at 50% 0%,#20463c 0%,#173229 55%,#10231d 100%);
+  min-height:100vh;min-height:100dvh;
+  overflow:hidden;overscroll-behavior:none;
+}
+/* soft light bloom behind the envelope */
+body::before{
+  content:"";position:fixed;inset:-10% -10% auto -10%;height:70vh;pointer-events:none;
+  background:radial-gradient(50% 55% at 50% 40%,rgba(216,184,120,.20),rgba(216,184,120,0) 70%);
+}
+#stage{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 12px)}
+
+/* ---------- envelope ---------- */
+.env-wrap{
+  grid-area:1/1;position:relative;display:flex;flex-direction:column;align-items:center;gap:20px;
+  perspective:1200px;transition:opacity .38s ease .42s,transform .6s cubic-bezier(.4,0,.2,1) .38s;
+}
+.open .env-wrap{opacity:0;transform:translateY(26px) scale(.88);pointer-events:none}
+.envelope{
+  position:relative;width:min(84vw,380px);aspect-ratio:1.45/1;
+  transform-style:preserve-3d;cursor:pointer;
+  filter:drop-shadow(0 24px 30px rgba(0,0,0,.5)) drop-shadow(0 2px 4px rgba(0,0,0,.35));
+  animation:envIn .9s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes envIn{from{opacity:0;transform:translateY(22px) scale(.95)}to{opacity:1;transform:none}}
+.env-back{
+  position:absolute;inset:0;border-radius:6px;
+  background:linear-gradient(165deg,#f2e5cd,#e5d4b4 65%,#d8c39d);
+  box-shadow:inset 0 0 0 1px rgba(160,124,52,.35);
+}
+.peek{
+  position:absolute;left:3%;right:3%;top:5%;height:58%;border-radius:3px;
+  background:linear-gradient(#fffdf8,#f8f1e2);
+  box-shadow:0 -1px 8px rgba(90,70,30,.18),inset 0 0 0 1px rgba(176,138,62,.28);
+  transform:translateY(0);transition:transform .85s cubic-bezier(.3,.7,.2,1) .15s;z-index:2;
+}
+.open .peek{transform:translateY(-26%)}
+.env-front{
+  position:absolute;inset:0;z-index:3;border-radius:6px;
+  clip-path:polygon(0 18%,50% 50%,100% 18%,100% 100%,0 100%);
+  background:linear-gradient(200deg,#eee0c4,#dfcba4 60%,#d3bd92);
+}
+.env-front::before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom right,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),
+    linear-gradient(to bottom left,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),
+    linear-gradient(180deg,rgba(120,92,40,.10),rgba(255,255,255,0) 35%);
+}
+.env-front::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:100%;
+  clip-path:polygon(0 18%,50% 50%,100% 18%,100% 18.6%,50% 50.6%,0 18.6%);
+  background:rgba(160,124,52,.5);
+}
+.env-flap{
+  position:absolute;inset:0;z-index:4;
+  clip-path:polygon(0 0,100% 0,100% 18%,50% 50%,0 18%);
+  background:linear-gradient(178deg,#fffbf1,#f9f0dc 70%,#f3e7cd);
+  transform-origin:top center;transform:rotateX(0deg);
+  transition:transform .85s cubic-bezier(.55,0,.25,1),opacity .35s ease;
+  filter:drop-shadow(0 6px 6px rgba(90,65,25,.38));
+}
+.open .env-flap{transform:rotateX(-166deg);opacity:0;transition:transform .8s cubic-bezier(.55,0,.25,1),opacity .2s ease .32s}
+.seal{
+  position:absolute;left:50%;top:50%;z-index:5;width:78px;height:78px;margin:-39px 0 0 -39px;
+  border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 34% 28%,#e7c886,#b9903f 52%,#8a6524 100%);
+  box-shadow:0 7px 14px rgba(60,40,10,.45),inset 0 0 0 2px rgba(255,255,255,.3),inset 0 -5px 9px rgba(0,0,0,.28);
+  color:#3b2a0e;font-family:var(--font-display);font-size:20px;line-height:1;letter-spacing:0;
+  transition:opacity .28s ease,transform .5s ease;
+}
+.seal span{transform:translateY(1px)}
+.open .seal{opacity:0;transform:scale(.55) rotate(-16deg)}
+.top-orn{width:120px;height:12px;color:#d8b878;opacity:.55;margin-bottom:-6px}
+.hint{
+  margin:0;color:#e8dcc4;font-size:14.5px;font-weight:300;opacity:.75;
+  animation:pulse 2.6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:.9}}
+
+/* ---------- card ---------- */
+.card{
+  grid-area:1/1;position:relative;width:min(94vw,420px);max-height:100%;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:
+    radial-gradient(120% 60% at 50% 0%,#fffdf8,#faf4e8 60%,#f4ebd9 100%);
+  border-radius:14px;padding:6px;
+  box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(176,138,62,.35);
+  opacity:0;transform:translateY(34px) scale(.94);pointer-events:none;
+  transition:opacity .6s ease .62s,transform .8s cubic-bezier(.2,.8,.2,1) .58s;
+}
+.open .card{opacity:1;transform:none;pointer-events:auto}
+.frame{
+  border:1px solid rgba(176,138,62,.45);border-radius:10px;padding:22px 18px 16px;
+  position:relative;text-align:center;
+  background-image:repeating-linear-gradient(92deg,rgba(176,138,62,.020) 0 1px,transparent 1px 5px);
+}
+.frame::before,.frame::after{
+  content:"";position:absolute;width:14px;height:14px;border:1px solid var(--gold);opacity:.55
+}
+.frame::before{top:7px;inset-inline-start:7px;border-width:1px 0 0 1px;border-radius:3px 0 0 0}
+.frame::after{bottom:7px;inset-inline-end:7px;border-width:0 1px 1px 0;border-radius:0 0 3px 0}
+.kicker{margin:0 0 2px;font-size:12.5px;color:var(--gold);font-weight:700}
+html[lang="en"] .kicker,html[lang="en"] .label{letter-spacing:3px}
+.names{
+  margin:0;font-family:var(--font-display);font-weight:700;
+  font-size:clamp(33px,10.4vw,46px);line-height:1.42;color:var(--green);
+  word-spacing:.12em;
+}
+.names .amp{font-size:.5em;color:var(--gold);vertical-align:.16em;padding:0 .18em;font-weight:400}
+html[lang="en"] .names{font-family:Georgia,'Times New Roman',serif;font-style:italic;letter-spacing:0}
+.invite{margin:2px 0 0;font-size:13.5px;color:var(--ink2);font-weight:300}
+.flourish{display:block;margin:12px auto 10px;width:132px;height:16px;color:var(--gold);opacity:.9}
+.label{margin:0;font-size:11.5px;color:var(--gold);font-weight:700}
+.date{margin:3px 0 0;font-size:17px;font-weight:700;color:var(--ink)}
+.date .dot{color:var(--gold);padding:0 6px}
+.time{margin:1px 0 0;font-size:14px;color:var(--ink2);font-weight:400}
+.block{margin-top:15px}
+.block+.block{padding-top:13px;border-top:1px solid rgba(176,138,62,.18)}
+.venue{margin:3px 0 0;font-size:16.5px;font-weight:700;color:var(--green)}
+.addr{margin:1px 0 0;font-size:13px;color:var(--ink2);font-weight:300}
+.actions{margin-top:18px;display:grid;gap:9px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  text-decoration:none;border-radius:10px;font-family:var(--font-body);
+  font-size:15px;font-weight:700;padding:13px 14px;border:1px solid transparent;
+  transition:transform .12s ease,box-shadow .2s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn.primary{
+  background:linear-gradient(180deg,#245045,#1a3a31);color:#f7eedd;
+  box-shadow:0 8px 18px rgba(26,58,49,.28),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.btn.primary svg{width:17px;height:17px;flex:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn.ghost{background:rgba(176,138,62,.08);border-color:rgba(176,138,62,.45);color:#6d5220;font-weight:400;font-size:13.5px;padding:11px 8px}
+.demo{margin:14px 0 0;font-size:10.5px;color:#a2917a;font-weight:300;letter-spacing:.2px}
+
+/* ---------- chrome ---------- */
+.lang,.sound{
+  position:fixed;top:calc(env(safe-area-inset-top) + 10px);z-index:20;
+  border:1px solid rgba(232,220,196,.35);background:rgba(16,35,29,.55);color:#e8dcc4;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-family:var(--font-body);font-size:12px;letter-spacing:1px;
+  border-radius:999px;padding:7px 13px;cursor:pointer;
+}
+.lang{inset-inline-start:10px}
+.sound{inset-inline-end:10px;width:38px;height:38px;padding:0;display:grid;place-items:center;font-size:15px;
+  opacity:0;pointer-events:none;transition:opacity .4s ease .9s}
+.open .sound{opacity:1;pointer-events:auto}
+.sound.off{opacity:.45}
+.sound svg{width:16px;height:16px;display:block}
+
+.spark{position:fixed;pointer-events:none;border-radius:50%;background:var(--gold2);opacity:0;z-index:1}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01s!important}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="env-wrap">
+    <svg class="top-orn" viewBox="0 0 120 12" fill="none" aria-hidden="true">
+      <path d="M2 6h40M78 6h40" stroke="currentColor" stroke-width="1"/>
+      <path d="M60 1.5 64.5 6 60 10.5 55.5 6 60 1.5Z" stroke="currentColor" stroke-width="1"/>
+    </svg>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتح الدعوة">
+      <div class="env-back"></div>
+      <div class="peek"></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="seal"><span>أ &amp; س</span></div>
+    </div>
+    <p class="hint" id="hint">دوس على الظرف</p>
+  </div>
+
+  <main class="card" id="card" aria-hidden="true">
+    <div class="frame">
+      <p class="kicker" data-i18n="kicker">دعوة زفاف</p>
+      <h1 class="names" data-i18n="names">أحمد <span class="amp">&amp;</span> سلمى</h1>
+      <p class="invite" data-i18n="invite">يتشرفان بدعوتكم لمشاركتهما فرحة العمر</p>
+
+      <svg class="flourish" viewBox="0 0 132 16" fill="none" aria-hidden="true">
+        <path d="M2 8h44M86 8h44" stroke="currentColor" stroke-width="1"/>
+        <path d="M66 2.5 71.5 8 66 13.5 60.5 8 66 2.5Z" stroke="currentColor" stroke-width="1"/>
+        <circle cx="52" cy="8" r="1.6" fill="currentColor"/><circle cx="80" cy="8" r="1.6" fill="currentColor"/>
+      </svg>
+
+      <div class="block">
+        <p class="label" data-i18n="whenLabel">الموعد</p>
+        <p class="date" id="dateLine">الجمعة <span class="dot">•</span> ١٩ مارس ٢٠٢٧</p>
+        <p class="time" id="timeLine">٧:٣٠ مساءً</p>
+      </div>
+
+      <div class="block">
+        <p class="label" data-i18n="whereLabel">المكان</p>
+        <p class="venue" data-i18n="venue">قاعة الياسمين</p>
+        <p class="addr" data-i18n="addr">كايرو فستيفال سيتي — القاهرة الجديدة</p>
+      </div>
+
+      <div class="actions">
+        <a class="btn primary" id="rsvp" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg>
+          <span data-i18n="rsvp">أكّد حضورك</span>
+        </a>
+        <div class="row">
+          <a class="btn ghost" id="map" href="#" target="_blank" rel="noopener" data-i18n="map">الموقع على الخريطة</a>
+          <a class="btn ghost" id="ics" href="#" data-i18n="ics">أضف للتقويم</a>
+        </div>
+      </div>
+
+      <p class="demo" data-i18n="demo">نموذج تجريبي — الأسماء والبيانات غير حقيقية</p>
+    </div>
+  </main>
+</div>
+
+<button class="lang" id="langBtn" aria-label="Switch language">EN</button>
+<button class="sound" id="soundBtn" aria-label="الصوت">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2-3.7v7.4a4.5 4.5 0 0 0 2-3.7Zm-2-8v2.1a6.5 6.5 0 0 1 0 11.8V20a8.5 8.5 0 0 0 0-16Z"/></svg>
+</button>
+<audio id="bgm" src="music.mp3" loop preload="none" playsinline></audio>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage'),
+      env=document.getElementById('envelope'),
+      card=document.getElementById('card'),
+      bgm=document.getElementById('bgm'),
+      soundBtn=document.getElementById('soundBtn'),
+      langBtn=document.getElementById('langBtn'),
+      hint=document.getElementById('hint'),
+      opened=false, lang='ar';
+
+  /* ---------- content ---------- */
+  var VENUE_QUERY='Cairo Festival City Mall, New Cairo, Egypt';
+  var MAP_URL='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(VENUE_QUERY);
+  var RSVP_AR='أهلاً، أنا (اكتب اسمك) — بأكد حضوري لحفل زفاف أحمد وسلمى يوم الجمعة ١٩ مارس ٢٠٢٧. عدد الأفراد: (اكتب العدد).';
+  var RSVP_EN='Hello, this is (your name) — I am confirming my attendance at Ahmed & Salma\u2019s wedding on Friday 19 March 2027. Number of guests: (number).';
+
+  var I18N={
+    ar:{kicker:'دعوة زفاف',names:'أحمد <span class="amp">&amp;</span> سلمى',invite:'يتشرفان بدعوتكم لمشاركتهما فرحة العمر',
+        whenLabel:'الموعد',whereLabel:'المكان',venue:'قاعة الياسمين',
+        addr:'كايرو فستيفال سيتي — القاهرة الجديدة',rsvp:'أكّد حضورك',
+        map:'الموقع على الخريطة',ics:'أضف للتقويم',demo:'نموذج تجريبي — الأسماء والبيانات غير حقيقية',
+        hint:'دوس على الظرف',date:'الجمعة <span class="dot">•</span> ١٩ مارس ٢٠٢٧',time:'٧:٣٠ مساءً'},
+    en:{kicker:'WEDDING INVITATION',names:'Ahmed <span class="amp">&amp;</span> Salma',invite:'Together with joy, they invite you to celebrate their wedding',
+        whenLabel:'WHEN',whereLabel:'WHERE',venue:'Al Yasmin Hall',
+        addr:'Cairo Festival City — New Cairo',rsvp:'Confirm on WhatsApp',
+        map:'Open in Maps',ics:'Add to calendar',demo:'Demo invitation — names and details are fictional',
+        hint:'Tap the envelope',date:'Friday <span class="dot">•</span> 19 March 2027',time:'7:30 PM'}
+  };
+
+  function applyLang(l){
+    lang=l;
+    var d=I18N[l];
+    document.documentElement.lang=l;
+    document.documentElement.dir=(l==='ar'?'rtl':'ltr');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'),function(el){
+      var k=el.getAttribute('data-i18n');
+      if(d[k]!==undefined) el.innerHTML=d[k];
+    });
+    document.getElementById('dateLine').innerHTML=d.date;
+    document.getElementById('timeLine').textContent=d.time;
+    hint.textContent=d.hint;
+    langBtn.textContent=(l==='ar'?'EN':'ع');
+    setLinks();
+  }
+
+  function setLinks(){
+    var msg=(lang==='ar'?RSVP_AR:RSVP_EN);
+    /* no recipient number in the demo: the guest picks the couple's number.
+       Per-client builds put the couple's WhatsApp number here: https://wa.me/20XXXXXXXXXX?text= */
+    document.getElementById('rsvp').href='https://wa.me/?text='+encodeURIComponent(msg);
+    document.getElementById('map').href=MAP_URL;
+    document.getElementById('ics').href=makeICS();
+  }
+
+  function makeICS(){
+    var L=[
+      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wedding Invitation//Demo//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+      'BEGIN:VEVENT','UID:demo-wedding-20270319@invitation',
+      'DTSTAMP:20261213T150000Z','DTSTART:20270319T193000','DTEND:20270319T230000',
+      (lang==='ar'?'SUMMARY:حفل زفاف أحمد وسلمى':'SUMMARY:Ahmed & Salma — Wedding'),
+      (lang==='ar'?'LOCATION:قاعة الياسمين، كايرو فستيفال سيتي، القاهرة الجديدة':'LOCATION:Al Yasmin Hall, Cairo Festival City, New Cairo'),
+      (lang==='ar'?'DESCRIPTION:دعوة زفاف':'DESCRIPTION:Wedding invitation'),
+      'END:VEVENT','END:VCALENDAR'
+    ].join('\r\n');
+    return URL.createObjectURL(new Blob([L],{type:'text/calendar;charset=utf-8'}));
+  }
+
+  /* ---------- open ---------- */
+  function fadeInAudio(){
+    bgm.volume=0;
+    var p=bgm.play();
+    if(p&&p.then){
+      p.then(function(){
+        var v=0, t=setInterval(function(){
+          v=Math.min(0.5,v+0.04); bgm.volume=v;
+          if(v>=0.5) clearInterval(t);
+        },90);
+      }).catch(function(){ soundBtn.classList.add('off'); soundBtn.hidden=false; });
+    }
+  }
+  function openEnvelope(){
+    if(opened) return;
+    opened=true;
+    stage.classList.add('open');
+    card.setAttribute('aria-hidden','false');
+    card.scrollTop=0;
+    try{ fadeInAudio(); }catch(e){}
+    sparkle();
+  }
+  env.addEventListener('click',openEnvelope);
+  env.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope();} });
+  /* a tap anywhere on the closed envelope area also opens it */
+  document.getElementById('stage').addEventListener('click',function(e){
+    if(!opened && !e.target.closest('.lang')) openEnvelope();
+  },{passive:true});
+
+  soundBtn.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(bgm.paused){ fadeInAudio(); soundBtn.classList.remove('off'); }
+    else { bgm.pause(); soundBtn.classList.add('off'); }
+  });
+  langBtn.addEventListener('click',function(e){ e.stopPropagation(); applyLang(lang==='ar'?'en':'ar'); });
+
+  /* ---------- gold dust ---------- */
+  function sparkle(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for(var i=0;i<10;i++){
+      var s=document.createElement('div'); s.className='spark';
+      var sz=2+Math.random()*3;
+      s.style.width=s.style.height=sz+'px';
+      s.style.left=(10+Math.random()*80)+'vw';
+      s.style.top=(20+Math.random()*60)+'vh';
+      s.style.animation='floatUp '+(4+Math.random()*3)+'s ease-out '+(Math.random()*0.6)+'s forwards';
+      document.body.appendChild(s);
+      (function(el){ setTimeout(function(){ el.remove(); },9000); })(s);
+    }
+  }
+  var st=document.createElement('style');
+  st.textContent='@keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:.85}100%{opacity:0;transform:translateY(-120px) scale(1.1)}}';
+  document.head.appendChild(st);
+
+  setLinks();
+})();
+</script>
+</body>
+</html>
